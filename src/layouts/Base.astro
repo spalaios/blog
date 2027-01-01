@@ -5,7 +5,7 @@ import '../styles/index.css';
 
 const { title, description = 'Suraj Palai is a backend engineer writing about distributed systems, software architecture and lessons from production.', image = defaultImage, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | Suraj Palai` : 'Suraj Palai';
-const preview = await getImage({ src: image, format: 'jpg', width: 1024 });
+const preview = await getImage({ src: image, format: 'jpg', width: 1024, layout: 'none' });
 const path = Astro.url.pathname;
 // Cloudflare Pages serves blog.html at /blog, with no extension or trailing slash
 const canonical = new URL(path.replace(/(\/index)?\.html$|\/$/, '') || '/', Astro.site);
