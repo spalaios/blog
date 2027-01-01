@@ -6,16 +6,11 @@
   "scripts": {
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "astro": "^7.5.8"
-  },
-  "devDependencies": {
-    "gh-pages": "^6.3.0"
   }
 }
