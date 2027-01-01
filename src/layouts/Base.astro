@@ -2,7 +2,7 @@
 import { getImage } from 'astro:assets';
 import '../styles/index.css';
 
-const { title, description = "Suraj Palai's personal blog and portfolio", image, type = 'website' } = Astro.props;
+const { title, description = 'Suraj Palai is a backend engineer writing about distributed systems, software architecture and lessons from production.', image, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | Suraj Palai` : 'Suraj Palai';
 const preview = image && (await getImage({ src: image, format: 'jpg', width: 1024 }));
 const path = Astro.url.pathname;
