@@ -11,5 +11,5 @@ export default defineConfig({
   trailingSlash: 'never',
   build: { format: 'file' },
   image: { layout: 'constrained' },
-  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' } } },
+  markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: 'light-dark()' } },
 });

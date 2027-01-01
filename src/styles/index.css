@@ -1,36 +1,25 @@
 :root {
   color-scheme: light dark;
-  --bg: #fff;
-  --ink: #17191c;
-  --text: #33373d;
-  --muted: #6a7078;
-  --rule: #e4e6e9;
-  --wash: #f6f7f8;
-  --accent: #1f48c7;
-  --selection: #dbe3fb;
-  --underline: #b9bec6;
+  --bg: light-dark(#fff, #131518);
+  --ink: light-dark(#17191c, #f1f2f4);
+  --text: light-dark(#33373d, #c6cad0);
+  --muted: light-dark(#6a7078, #8f969f);
+  --rule: light-dark(#e4e6e9, #2a2e33);
+  --wash: light-dark(#f6f7f8, #1c1f23);
+  --accent: light-dark(#1f48c7, #8fabff);
+  --selection: light-dark(#dbe3fb, #2b3a6b);
+  --underline: light-dark(#b9bec6, #565d66);
   --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --measure: 42rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #131518;
-    --ink: #f1f2f4;
-    --text: #c6cad0;
-    --muted: #8f969f;
-    --rule: #2a2e33;
-    --wash: #1c1f23;
-    --accent: #8fabff;
-    --selection: #2b3a6b;
-    --underline: #565d66;
-  }
+:root[data-theme="light"] {
+  color-scheme: light;
+}
 
-  /* !important beats the inline light colours from the code highlighter */
-  .astro-code span {
-    color: var(--shiki-dark) !important;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 *,
@@ -91,6 +80,7 @@ main.container {
 
 .nav-links {
   display: flex;
+  align-items: baseline;
   gap: 1.75rem;
   font: 500 0.9375rem var(--sans);
   color: var(--muted);
@@ -195,6 +185,21 @@ main.container {
 
 .post-list .text-link {
   margin-top: 1rem;
+}
+
+.theme-toggle {
+  align-self: center;
+  margin: -0.75rem;
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  line-height: 0;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
 }
 
 /* Contact */
