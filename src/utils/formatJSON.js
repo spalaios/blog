@@ -12,8 +12,6 @@ export const formatJSON = (jsonString) => {
       if (/^"/.test(match)) {
         if (/:$/.test(match)) {
           cls = 'key';
-          // Remove the colon from the key
-          match = match.replace(/:$/, '');
         } else {
           cls = 'string';
         }
@@ -24,10 +22,7 @@ export const formatJSON = (jsonString) => {
       }
       
       return `<span class="${cls}">${match}</span>`;
-    })
-    // Add missing colon after keys
-    .replace(/<\/span><span class="string">|<\/span><span class="number">|<\/span><span class="boolean">|<\/span><span class="null">/g, '</span>: <span class="$1">')
-    .replace(/<\/span>: <span class="(\w+)">/g, '</span>: <span class="$1">');
+    });
   
   return formattedJSON;
 };
@@ -47,7 +42,7 @@ export const createJSONBlock = (json) => {
       jsonString = JSON.stringify(parsed, null, 2);
     } catch (e) {
       // If it's not valid JSON, use as is
-      jsonString = json;
+      jsonString = json.trim();
     }
   } else {
     // If it's already an object, stringify it

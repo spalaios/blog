@@ -1,9 +1,9 @@
 import React from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import createJSONBlock from '../utils/formatJSON';
 
-// Using the same mock data from Blog.jsx
-const blogPosts = [
+// Single source for posts: Home and Blog list from this array too
+export const blogPosts = [
   {
     id: 1,
     title: 'Probabilistic Counting with HyperLogLog : Under the Hood - 1',
@@ -33,7 +33,7 @@ const blogPosts = [
           <p>Total unique(cardinality) cubes = 5</p>
           <ul>Now that we understand the requirement, the obvious solution that comes to mind is using a HashMap to track the unique items. Let's walk through the process with our 5 cubes:
           <li>We start with an empty HashMap</li>
-          <li>We iterate through each cube<li>
+          <li>We iterate through each cube</li>
           <li>For each cube, we check if it's already a key in our HashMap</li>
           <li>If the cube is already in the map, we've seen it before, so we do nothing</li>
           <li>If the cube is <b>not</b> in the map, we add it as a new key</li>
@@ -63,17 +63,14 @@ const blogPosts = [
   . Avg string length ~20 characters
   . UTF-16 encoding : 2 bytes/character -> 20 * 2 = 40 bytes
   . Object overhead + hash + pointers : ~24 bytes
-  . Total key size ~ 64 bytest
-   </pre>
+  . Total key size ~ 64 bytest</pre>
    <pre>
 <b>Value : int</b>
   . Just an integer -> 4 bytes
-  . Padding + reference overhead → ~12–16 bytes in object form 
-   </pre>
+  . Padding + reference overhead → ~12–16 bytes in object form</pre>
    <pre>
 <b>HashMap overhead per entry</b>
-  . Entry object overhead (hash, key ref, value ref, next pointer): ~32 bytes
-   </pre>
+  . Entry object overhead (hash, key ref, value ref, next pointer): ~32 bytes</pre>
   <pre>
 Key:        ~64 bytes
 Value:      ~16 bytes
@@ -82,8 +79,7 @@ Entry node: ~32 bytes
 Total:      ~112 bytes per entry
 
 Final Calculation for 1 billion+ will be
-1,000,000,000 × 112 bytes = 112,000,000,000 bytes = 112 GB
-  </pre>
+1,000,000,000 × 112 bytes = 112,000,000,000 bytes = 112 GB</pre>
   <p>Assuming the hashmap with load factor of <b>0.75</b> means the hashmap will resize <b>when it's 75% full</b>, so to support 1 billion entries, the capacity needs to be larger than 1 billion <b>(1/0.75 = 1.33)</b>, so that will shoot up the memory space to <b>~150GB</b></p>         
   <p><b>NOTE</b> : The estimates above is done for HashMap used in Java and can vary based on the JVM runtime, architecture and specific object implemetation</p>         
   <ul>What problems would we face if we went ahead with this solution:
@@ -192,102 +188,26 @@ So we will store 1 in bucket index 68`)}
   <li>we are adding +1 to every value (reason explained later)</li>
 </ul>
   
-<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect width="800" height="600" fill="#f8f9fa"/>
-  
-  <!-- Title -->
-  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">
-    Hash Table: Color Data with Leading Zeros Analysis
-  </text>
-  
-  <!-- Table Headers -->
-  <rect x="50" y="60" width="700" height="40" fill="#e9ecef" stroke="#dee2e6" stroke-width="1"/>
-  <text x="80" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Color</text>
-  <text x="150" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Bucket Index</text>
-  <text x="320" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Remaining Bits</text>
-  <text x="500" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Leading Zeros</text>
-  <text x="620" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Stored Value</text>
-  
-  <!-- Red Row -->
-  <rect x="50" y="100" width="700" height="40" fill="#ffebee" stroke="#dee2e6" stroke-width="1"/>
-  <circle cx="70" cy="120" r="8" fill="#f44336"/>
-  <text x="90" y="125" font-family="Arial, sans-serif" font-size="11" fill="#333">red</text>
-  <text x="150" y="115" font-family="monospace" font-size="10" fill="#666">0010011010</text>
-  <text x="150" y="130" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#333">154</text>
-  <text x="320" y="115" font-family="monospace" font-size="10" fill="#666">00110111...</text>
-  <text x="320" y="130" font-family="Arial, sans-serif" font-size="9" fill="#999">(truncated)</text>
-  <text x="520" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f44336">2</text>
-  <text x="640" y="125" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f44336">3</text>
-  
-  <!-- Blue Row -->
-  <rect x="50" y="140" width="700" height="40" fill="#e3f2fd" stroke="#dee2e6" stroke-width="1"/>
-  <circle cx="70" cy="160" r="8" fill="#2196f3"/>
-  <text x="90" y="165" font-family="Arial, sans-serif" font-size="11" fill="#333">blue</text>
-  <text x="150" y="155" font-family="monospace" font-size="10" fill="#666">0000110000</text>
-  <text x="150" y="170" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#333">48</text>
-  <text x="320" y="155" font-family="monospace" font-size="10" fill="#666">11101101...</text>
-  <text x="320" y="170" font-family="Arial, sans-serif" font-size="9" fill="#999">(truncated)</text>
-  <text x="520" y="165" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2196f3">0</text>
-  <text x="640" y="165" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#2196f3">1</text>
-  
-  <!-- Green Row -->
-  <rect x="50" y="180" width="700" height="40" fill="#e8f5e8" stroke="#dee2e6" stroke-width="1"/>
-  <circle cx="70" cy="200" r="8" fill="#4caf50"/>
-  <text x="90" y="205" font-family="Arial, sans-serif" font-size="11" fill="#333">green</text>
-  <text x="150" y="195" font-family="monospace" font-size="10" fill="#666">0000101110</text>
-  <text x="150" y="210" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#333">46</text>
-  <text x="320" y="195" font-family="monospace" font-size="10" fill="#666">01111000...</text>
-  <text x="320" y="210" font-family="Arial, sans-serif" font-size="9" fill="#999">(truncated)</text>
-  <text x="520" y="205" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4caf50">1</text>
-  <text x="640" y="205" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#4caf50">2</text>
-  
-  <!-- Yellow Row -->
-  <rect x="50" y="220" width="700" height="40" fill="#fff8e1" stroke="#dee2e6" stroke-width="1"/>
-  <circle cx="70" cy="240" r="8" fill="#ffeb3b"/>
-  <text x="90" y="245" font-family="Arial, sans-serif" font-size="11" fill="#333">yellow</text>
-  <text x="150" y="235" font-family="monospace" font-size="10" fill="#666">0000111110</text>
-  <text x="150" y="250" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#333">62</text>
-  <text x="320" y="235" font-family="monospace" font-size="10" fill="#666">10010010...</text>
-  <text x="320" y="250" font-family="Arial, sans-serif" font-size="9" fill="#999">(truncated)</text>
-  <text x="520" y="245" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f57f17">0</text>
-  <text x="640" y="245" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#f57f17">1</text>
-  
-  <!-- Purple Row -->
-  <rect x="50" y="260" width="700" height="40" fill="#f3e5f5" stroke="#dee2e6" stroke-width="1"/>
-  <circle cx="70" cy="280" r="8" fill="#9c27b0"/>
-  <text x="90" y="285" font-family="Arial, sans-serif" font-size="11" fill="#333">purple</text>
-  <text x="150" y="275" font-family="monospace" font-size="10" fill="#666">0001000100</text>
-  <text x="150" y="290" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#333">68</text>
-  <text x="320" y="275" font-family="monospace" font-size="10" fill="#666">10100100...</text>
-  <text x="320" y="290" font-family="Arial, sans-serif" font-size="9" fill="#999">(truncated)</text>
-  <text x="520" y="285" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9c27b0">0</text>
-  <text x="640" y="285" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#9c27b0">1</text>
-  
-  <!-- Legend -->
-  <rect x="50" y="340" width="700" height="200" fill="#ffffff" stroke="#dee2e6" stroke-width="1"/>
-  <text x="70" y="365" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">Key Insights:</text>
-  
-  <!-- Insight 1 -->
-  <circle cx="80" cy="385" r="3" fill="#f44336"/>
-  <text x="95" y="390" font-family="Arial, sans-serif" font-size="12" fill="#333">Red has the highest number of leading zeros (2) → stored value 3</text>
-  
-  <!-- Insight 2 -->
-  <circle cx="80" cy="405" r="3" fill="#2196f3"/>
-  <text x="95" y="410" font-family="Arial, sans-serif" font-size="12" fill="#333">Blue, yellow, and purple all have 0 leading zeros → stored value 1</text>
-  
-  <!-- Insight 3 -->
-  <circle cx="80" cy="425" r="3" fill="#4caf50"/>
-  <text x="95" y="430" font-family="Arial, sans-serif" font-size="12" fill="#333">Green has 1 leading zero → stored value 2</text>
-  
-  <!-- Formula -->
-  <text x="70" y="460" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Formula: ρ = LZ + 1</text>
-  <text x="70" y="480" font-family="Arial, sans-serif" font-size="11" fill="#666">where ρ (rho) is the stored value and LZ is the count of leading zeros</text>
-  
-  <!-- Bucket Index Range -->
-  <text x="70" y="510" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Bucket Index Range: 46 - 154</text>
-  <text x="70" y="530" font-family="Arial, sans-serif" font-size="11" fill="#666">10-bit binary values converted to decimal for hash table indexing</text>
-</svg>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hash table of color data">
+  <table>
+    <caption>Hash Table: Color Data with Leading Zeros Analysis</caption>
+    <thead><tr><th>Color</th><th>Bucket Index</th><th>Remaining Bits (truncated)</th><th>Leading Zeros</th><th>Stored Value</th></tr></thead>
+    <tbody>
+      <tr><td><span class="swatch" style="background:#d93a2b"></span>red</td><td><b>154</b> <code>0010011010</code></td><td><code>00110111...</code></td><td>2</td><td><b>3</b></td></tr>
+      <tr><td><span class="swatch" style="background:#2a68a8"></span>blue</td><td><b>48</b> <code>0000110000</code></td><td><code>11101101...</code></td><td>0</td><td><b>1</b></td></tr>
+      <tr><td><span class="swatch" style="background:#238260"></span>green</td><td><b>46</b> <code>0000101110</code></td><td><code>01111000...</code></td><td>1</td><td><b>2</b></td></tr>
+      <tr><td><span class="swatch" style="background:#f7b91a"></span>yellow</td><td><b>62</b> <code>0000111110</code></td><td><code>10010010...</code></td><td>0</td><td><b>1</b></td></tr>
+      <tr><td><span class="swatch" style="background:#85509a"></span>purple</td><td><b>68</b> <code>0001000100</code></td><td><code>10100100...</code></td><td>0</td><td><b>1</b></td></tr>
+    </tbody>
+  </table>
+</div>
+<ul><b>Key Insights:</b>
+  <li>Red has the highest number of leading zeros (2) → stored value 3</li>
+  <li>Blue, yellow, and purple all have 0 leading zeros → stored value 1</li>
+  <li>Green has 1 leading zero → stored value 2</li>
+  <li>Formula: ρ = LZ + 1, where ρ (rho) is the stored value and LZ is the count of leading zeros</li>
+  <li>Bucket Index Range: 46 - 154, 10-bit binary values converted to decimal for hash table indexing</li>
+</ul>
 
   <p><b>NOTE : </b>LZ stands for leading zeros</p>
   ${createJSONBlock(`Why stored value is LZ + 1 ?
@@ -308,104 +228,26 @@ Z = a value used in the cardinality estimate  `)}
 You choose n (number of bits for bucket index) based on the desired error rate.
 </p>
 
-<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect width="800" height="500" fill="#f8f9fa"/>
-  
-  <!-- Title -->
-  <text x="400" y="30" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333">
-    Error Rate vs Buckets Performance Analysis
-  </text>
-  
-  <!-- Table Headers -->
-  <rect x="100" y="60" width="600" height="40" fill="#343a40" stroke="#dee2e6" stroke-width="1"/>
-  <text x="130" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">n</text>
-  <text x="220" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">Buckets (m = 2ⁿ)</text>
-  <text x="380" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">Relative Error (%)</text>
-  <text x="550" y="85" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white">Memory (bytes)</text>
-  
-  <!-- Row 1: n=4 -->
-  <rect x="100" y="100" width="600" height="35" fill="#fff5f5" stroke="#dee2e6" stroke-width="1"/>
-  <text x="130" y="122" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">4</text>
-  <text x="220" y="122" font-family="Arial, sans-serif" font-size="12" fill="#333">16</text>
-  <text x="380" y="115" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#dc3545">~26%</text>
-  <rect x="375" y="118" width="60" height="8" fill="#dc3545" opacity="0.7"/>
-  <text x="550" y="122" font-family="Arial, sans-serif" font-size="12" fill="#333">16</text>
-  
-  <!-- Row 2: n=5 -->
-  <rect x="100" y="135" width="600" height="35" fill="#fff8f0" stroke="#dee2e6" stroke-width="1"/>
-  <text x="130" y="157" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">5</text>
-  <text x="220" y="157" font-family="Arial, sans-serif" font-size="12" fill="#333">32</text>
-  <text x="380" y="150" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#fd7e14">~18%</text>
-  <rect x="375" y="153" width="42" height="8" fill="#fd7e14" opacity="0.7"/>
-  <text x="550" y="157" font-family="Arial, sans-serif" font-size="12" fill="#333">32</text>
-  
-  <!-- Row 3: n=6 -->
-  <rect x="100" y="170" width="600" height="35" fill="#fff9f0" stroke="#dee2e6" stroke-width="1"/>
-  <text x="130" y="192" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">6</text>
-  <text x="220" y="192" font-family="Arial, sans-serif" font-size="12" fill="#333">64</text>
-  <text x="380" y="185" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffc107">~13%</text>
-  <rect x="375" y="188" width="30" height="8" fill="#ffc107" opacity="0.7"/>
-  <text x="550" y="192" font-family="Arial, sans-serif" font-size="12" fill="#333">64</text>
-  
-  <!-- Row 4: n=10 -->
-  <rect x="100" y="205" width="600" height="35" fill="#f0f8ff" stroke="#dee2e6" stroke-width="1"/>
-  <text x="130" y="227" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">10</text>
-  <text x="220" y="227" font-family="Arial, sans-serif" font-size="12" fill="#333">1,024</text>
-  <text x="380" y="220" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#17a2b8">~3.2%</text>
-  <rect x="375" y="223" width="8" height="8" fill="#17a2b8" opacity="0.7"/>
-  <text x="550" y="227" font-family="Arial, sans-serif" font-size="12" fill="#333">1,024</text>
-  
-  <!-- Row 5: n=12 -->
-  <rect x="100" y="240" width="600" height="35" fill="#f0fff0" stroke="#dee2e6" stroke-width="1"/>
-  <text x="130" y="262" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">12</text>
-  <text x="220" y="262" font-family="Arial, sans-serif" font-size="12" fill="#333">4,096</text>
-  <text x="380" y="255" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#28a745">~1.6%</text>
-  <rect x="375" y="258" width="4" height="8" fill="#28a745" opacity="0.7"/>
-  <text x="550" y="262" font-family="Arial, sans-serif" font-size="12" fill="#333">4,096</text>
-  
-  <!-- Row 6: n=14 -->
-  <rect x="100" y="275" width="600" height="35" fill="#f0fff8" stroke="#dee2e6" stroke-width="1"/>
-  <text x="130" y="297" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">14</text>
-  <text x="220" y="297" font-family="Arial, sans-serif" font-size="12" fill="#333">16,384</text>
-  <text x="380" y="290" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#20c997">~0.81%</text>
-  <rect x="375" y="293" width="2" height="8" fill="#20c997" opacity="0.7"/>
-  <text x="550" y="297" font-family="Arial, sans-serif" font-size="12" fill="#333">16,384</text>
-  
-  <!-- Key Insights Section -->
-  <rect x="50" y="340" width="700" height="140" fill="#ffffff" stroke="#dee2e6" stroke-width="1"/>
-  <text x="70" y="365" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#333">Key Performance Insights:</text>
-  
-  <!-- Insight 1 -->
-  <circle cx="80" cy="385" r="3" fill="#dc3545"/>
-  <text x="95" y="390" font-family="Arial, sans-serif" font-size="12" fill="#333">Higher bucket count (n) significantly reduces error rate</text>
-  
-  <!-- Insight 2 -->
-  <circle cx="80" cy="405" r="3" fill="#17a2b8"/>
-  <text x="95" y="410" font-family="Arial, sans-serif" font-size="12" fill="#333">Memory usage scales linearly with bucket count (1:1 ratio)</text>
-  
-  <!-- Insight 3 -->
-  <circle cx="80" cy="425" r="3" fill="#28a745"/>
-  <text x="95" y="430" font-family="Arial, sans-serif" font-size="12" fill="#333">Sweet spot: n=10-12 offers good accuracy with reasonable memory usage</text>
-  
-  <!-- Formula -->
-  <text x="70" y="455" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Trade-off: Accuracy ↑ as Memory ↑</text>
-  <text x="70" y="470" font-family="Arial, sans-serif" font-size="11" fill="#666">Each doubling of buckets roughly halves the error rate</text>
-  
-  <!-- Visual Error Rate Indicator -->
-  <text x="450" y="365" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#333">Error Rate Visualization:</text>
-  <text x="450" y="380" font-family="Arial, sans-serif" font-size="10" fill="#666">Bar length proportional to error %</text>
-  
-  <!-- Performance Arrow -->
-  <defs>
-    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#28a745"/>
-    </marker>
-  </defs>
-  <line x1="600" y1="370" x2="680" y2="370" stroke="#28a745" stroke-width="2" marker-end="url(#arrowhead)"/>
-  <text x="630" y="365" font-family="Arial, sans-serif" font-size="10" fill="#28a745">Better</text>
-  <text x="620" y="385" font-family="Arial, sans-serif" font-size="10" fill="#28a745">Performance</text>
-</svg>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Error rate by bucket count">
+  <table>
+    <caption>Error Rate vs Buckets Performance Analysis</caption>
+    <thead><tr><th>n</th><th>Buckets (m = 2<sup>n</sup>)</th><th>Relative Error (%)</th><th>Memory (bytes)</th></tr></thead>
+    <tbody>
+      <tr><td><b>4</b></td><td>16</td><td>~26%<span class="error-bar" style="width:104px"></span></td><td>16</td></tr>
+      <tr><td><b>5</b></td><td>32</td><td>~18%<span class="error-bar" style="width:72px"></span></td><td>32</td></tr>
+      <tr><td><b>6</b></td><td>64</td><td>~13%<span class="error-bar" style="width:52px"></span></td><td>64</td></tr>
+      <tr><td><b>10</b></td><td>1,024</td><td>~3.2%<span class="error-bar" style="width:12.8px"></span></td><td>1,024</td></tr>
+      <tr><td><b>12</b></td><td>4,096</td><td>~1.6%<span class="error-bar" style="width:6.4px"></span></td><td>4,096</td></tr>
+      <tr><td><b>14</b></td><td>16,384</td><td>~0.81%<span class="error-bar" style="width:3.24px"></span></td><td>16,384</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul><b>Key Performance Insights:</b>
+  <li>Higher bucket count (n) significantly reduces error rate</li>
+  <li>Memory usage scales linearly with bucket count (1:1 ratio)</li>
+  <li>Sweet spot: n=10-12 offers good accuracy with reasonable memory usage</li>
+  <li>Trade-off: Accuracy ↑ as Memory ↑. Each doubling of buckets roughly halves the error rate</li>
+</ul>
   <p>Now we can apply the HyperLogLog formula</p>
 
 ${createJSONBlock(`E = α_m * m^2 / Z
@@ -479,59 +321,31 @@ c. Used in Redis, Google BigQuery, Postgres etc
 
 const BlogPost = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
-  
-  // Find the blog post with the matching id
   const post = blogPosts.find(post => post.id === Number(id));
   
-  // If no post is found, return to the blog list
   if (!post) {
     return (
-      <div className="mono-container">
-        <div className="mono-blog-container">
-          <div className="mono-error-box">
-            <h2 className="mono-error-title">Error 404: Post not found</h2>
-            <p className="mono-error-message">The blog post you're looking for doesn't exist.</p>
-            <button 
-              onClick={() => navigate('/blog')} 
-              className="mono-button"
-              aria-label="Return to blog list"
-              tabIndex="0"
-            >
-              cd ../blog
-            </button>
-          </div>
-        </div>
-      </div>
+      <>
+        <h1 className="mono-title">Post not found</h1>
+        <p className="mono-description">The blog post you're looking for doesn't exist.</p>
+        <Link to="/blog" className="text-link">← All posts</Link>
+      </>
     );
   }
   
   return (
-    <div className="mono-container">
-      <div className="mono-blog-container">
-        <Link 
-          to="/blog" 
-          className="mono-back-link"
-          aria-label="Return to blog list"
-          tabIndex="0"
-        >
-          <span className="mono-back-arrow">←</span> cd ..
-        </Link>
-        
-        <article className="mono-article">
-          <header className="mono-article-header">
-            <h1 className="mono-article-title">{post.title}</h1>
-            <p className="mono-article-date">{post.date}</p>
-          </header>
-          
-          <div 
-            className="mono-article-content"
-            dangerouslySetInnerHTML={{ __html: post.content }} 
-          />
-        </article>
-      </div>
-    </div>
+    <article>
+      <Link to="/blog" className="text-link">← All posts</Link>
+      <header className="mono-article-header">
+        <h1 className="mono-article-title">{post.title}</h1>
+        <p className="mono-article-date">{post.date}</p>
+      </header>
+      <div
+        className="mono-article-content"
+        dangerouslySetInnerHTML={{ __html: post.content }}
+      />
+    </article>
   );
 };
 
-export default BlogPost; 
+export default BlogPost;
