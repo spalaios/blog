@@ -111,6 +111,12 @@ main.container {
   text-wrap: balance;
 }
 
+.intro-photo {
+  display: block;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+}
+
 .mono-description {
   max-width: 38rem;
   margin: 1.5rem 0 0;
