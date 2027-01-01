@@ -108,4 +108,4 @@ What problems would we face if we went ahead with this solution:
   - The 1 billion keys of the hashmap are live and have to be maintained in the heap memory directly putting a lot of pressure on the garbage collector. With this scale, stop the world GC pauses can last seconds to minutes
   - Rehashing a map with million or billions of entries is a very expensive operation that can pause your application
 
-But if a simple HashMap consumes hundreds of gigabytes, how can anything track billions of unique items in just kilobytes? The answer lies in a clever probabilistic approach. In Part 2, we'll lift the hood on HyperLogLog and see exactly how it achieves this seemingly impossible feat
+But if a simple HashMap consumes hundreds of gigabytes, how can anything track billions of unique items in just kilobytes? The answer lies in a clever probabilistic approach. In [Part 2](/blog/hyperloglog-part-2), we'll lift the hood on HyperLogLog and see exactly how it achieves this seemingly impossible feat
