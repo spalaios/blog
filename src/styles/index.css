@@ -213,7 +213,7 @@ main.container {
 
 .mono-article-content > p,
 .mono-article-content > ul,
-.mono-article-content > h3 {
+.mono-article-content > h2 {
   max-width: var(--measure);
 }
 
@@ -222,7 +222,7 @@ main.container {
   margin: 0 0 1.5rem;
 }
 
-.mono-article-content h3 {
+.mono-article-content h2 {
   margin: 3.5rem 0 1rem;
   color: var(--ink);
   font-size: 1.5rem;
@@ -231,11 +231,12 @@ main.container {
   letter-spacing: -0.02em;
 }
 
-.mono-article-content > h3:first-child {
+.mono-article-content > h2:first-child {
   margin-top: 0;
 }
 
-.mono-article-content b {
+.mono-article-content b,
+.mono-article-content strong {
   color: var(--ink);
   font-weight: 600;
 }
@@ -267,33 +268,26 @@ main.container {
   margin-bottom: 0;
 }
 
-.mono-article-content pre,
-.mono-code-json {
+.mono-article-content pre {
   margin: 0 0 1.5rem;
   padding: 1.25rem 1.5rem;
   overflow-x: auto;
-  background: var(--wash);
+  background: var(--wash) !important; /* beats the inline colour from the code highlighter */
   border-radius: 4px;
   color: var(--ink);
   font: 0.84375rem/1.7 var(--mono);
-  white-space: pre;
 }
 
-.mono-code-json .string { color: #1b6b45; }
-.mono-code-json .number { color: var(--accent); }
-.mono-code-json .boolean { color: #7b2f96; }
-.mono-code-json .null { color: var(--muted); }
-.mono-code-json .key { color: var(--ink); }
-
-.mono-article-image {
-  margin: 2.5rem 0;
+.mono-article-content pre code {
+  font: inherit;
 }
 
-.mono-article-image img {
+.mono-article-content img {
   display: block;
   width: 100%;
   max-width: 26rem;
   height: auto;
+  margin: 2.5rem 0;
   border-radius: 4px;
 }
 
@@ -360,8 +354,7 @@ main.container {
     margin-top: 0.25rem;
   }
 
-  .mono-article-content pre,
-  .mono-code-json {
+  .mono-article-content pre {
     padding: 1rem;
   }
 }

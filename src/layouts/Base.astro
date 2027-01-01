@@ -1,0 +1,51 @@
+---
+import { getImage } from 'astro:assets';
+import '../styles/index.css';
+
+const { title, description = "Suraj Palai's personal blog and portfolio", image, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | Suraj Palai` : 'Suraj Palai';
+const preview = image && (await getImage({ src: image, format: 'jpg', width: 1024 }));
+const path = Astro.url.pathname;
+const inBlog = /^\/blog(\/|\.html|$)/.test(path);
+const isHome = path === '/' || path === '/index.html';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta property="og:title" content={title ?? 'Suraj Palai'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Suraj Palai" />
+    {preview && <meta property="og:image" content={new URL(preview.src, Astro.site)} />}
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" title="Suraj Palai" href="/rss.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&display=swap" />
+  </head>
+  <body>
+    <header class="container">
+      <nav class="nav">
+        <a href="/" class="logo-link" aria-label="Suraj Palai, home page">Suraj Palai</a>
+        <div class="nav-links">
+          <a href="/" class:list={{ active: isHome }} aria-current={isHome ? 'page' : undefined}>Home</a>
+          <a href="/blog" class:list={{ active: inBlog }} aria-current={inBlog ? 'page' : undefined}>Blog</a>
+        </div>
+      </nav>
+    </header>
+    <main class="container">
+      <slot />
+    </main>
+  </body>
+</html>
