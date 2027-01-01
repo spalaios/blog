@@ -1,11 +1,9 @@
 ---
-title: "Probabilistic Counting with HyperLogLog : Under the Hood - 2"
+title: "HyperLogLog, part 2: counting billions in under 1 KB"
 date: 2025-07-14
-excerpt: "How do you count billions of users or pageviews without storing every single one? Meet HyperLogLog—a clever algorithm that trades exactness for extreme efficiency. Here's how it works, and why it's used by Redis, Google, and more."
+excerpt: "How HyperLogLog uses hashing, leading zeros and buckets to estimate huge unique counts with about 3% error, worked through step by step."
 image: ../../assets/images/single_head.png
 ---
-
-## Part 2
 
 To understand HyperLogLog, let's start with basic coin flip probabilities
 

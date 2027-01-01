@@ -1,11 +1,9 @@
 ---
-title: "Probabilistic Counting with HyperLogLog : Under the Hood - 1"
+title: "HyperLogLog, part 1: the cost of counting a billion users"
 date: 2025-05-01
-excerpt: "How do you count billions of users or pageviews without storing every single one? Meet HyperLogLog—a clever algorithm that trades exactness for extreme efficiency. Here's how it works, and why it's used by Redis, Google, and more."
+excerpt: "Counting unique users with a HashMap is easy until you reach a billion. Here's how much memory it takes, and why we need another approach."
 image: ../../assets/images/cubes_5.png
 ---
-
-## Part 1
 
 Let's start with problem statements :
 

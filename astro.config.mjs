@@ -1,12 +1,10 @@
 import { defineConfig } from 'astro/config';
-
-// Cloudflare gives each deployment its own address (abc123.project.pages.dev); main also lives at project.pages.dev
-// shortcut: assumes no custom domain, replace with the real address if the blog has one
-const { CF_PAGES_URL, CF_PAGES_BRANCH } = process.env;
-const site = CF_PAGES_BRANCH === 'main' ? CF_PAGES_URL?.replace(/\/\/[^.]+\./, '//') : CF_PAGES_URL;
+import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: site || 'http://localhost:4321',
+  // Canonical, RSS, sitemap and og:image URLs come from this. public/robots.txt is static: change its domain too
+  site: 'https://blog-aao.pages.dev',
+  integrations: [sitemap()],
   outDir: './build',
   trailingSlash: 'never',
   build: { format: 'file' },

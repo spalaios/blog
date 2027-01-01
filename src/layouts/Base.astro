@@ -1,11 +1,14 @@
 ---
 import { getImage } from 'astro:assets';
+import defaultImage from '../assets/images/og-default.png';
 import '../styles/index.css';
 
-const { title, description = 'Suraj Palai is a backend engineer writing about distributed systems, software architecture and lessons from production.', image, type = 'website' } = Astro.props;
+const { title, description = 'Suraj Palai is a backend engineer writing about distributed systems, software architecture and lessons from production.', image = defaultImage, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} | Suraj Palai` : 'Suraj Palai';
-const preview = image && (await getImage({ src: image, format: 'jpg', width: 1024 }));
+const preview = await getImage({ src: image, format: 'jpg', width: 1024 });
 const path = Astro.url.pathname;
+// Cloudflare Pages serves blog.html at /blog, with no extension or trailing slash
+const canonical = new URL(path.replace(/(\/index)?\.html$|\/$/, '') || '/', Astro.site);
 const inBlog = /^\/blog(\/|\.html|$)/.test(path);
 const isHome = path === '/' || path === '/index.html';
 ---
@@ -18,11 +21,13 @@ const isHome = path === '/' || path === '/index.html';
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#131518" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title ?? 'Suraj Palai'} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Suraj Palai" />
-    {preview && <meta property="og:image" content={new URL(preview.src, Astro.site)} />}
+    <meta property="og:image" content={new URL(preview.src, Astro.site)} />
     <meta name="twitter:card" content="summary" />
 
     <script is:inline>
@@ -37,6 +42,7 @@ const isHome = path === '/' || path === '/index.html';
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title="Suraj Palai" href="/rss.xml" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
