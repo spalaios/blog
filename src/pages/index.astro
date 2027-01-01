@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/images/suraj.jpg';
+import Base from '../layouts/Base.astro';
+import { getPosts, formatDate } from '../posts.js';
+
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base>
+  <Image src={photo} alt="Suraj Palai" width={88} height={88} layout="fixed" class="intro-photo" loading="eager" />
+  <h1 class="mono-title">Hi, I'm Suraj.</h1>
+  <p class="mono-description">
+    I'm a backend engineer with 9+ years of experience building distributed systems and production applications. I write about how things work under the hood, the trade-offs behind engineering decisions, and lessons from running software in production.
+  </p>
+
+  <section class="post-list">
+    <h2 class="mono-section-title">Recent posts</h2>
+    {posts.map((post) => (
+      <a href={`/blog/${post.id}`} class="post-row">
+        <span class="post-date">{formatDate(post.data.date)}</span>
+        <h3 class="post-title">{post.data.title}</h3>
+      </a>
+    ))}
+    <a href="/blog" class="text-link">View all posts →</a>
+  </section>
+
+  <footer class="home-footer">
+    <h2 class="mono-section-title">Let's connect</h2>
+    <div class="home-footer-links">
+      <a href="mailto:palaisuraj@gmail.com">palaisuraj@gmail.com</a>
+      <a href="https://www.linkedin.com/in/surajpalai" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </footer>
+</Base>
