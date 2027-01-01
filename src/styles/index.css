@@ -1,14 +1,36 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+  --bg: #fff;
   --ink: #17191c;
   --text: #33373d;
   --muted: #6a7078;
   --rule: #e4e6e9;
   --wash: #f6f7f8;
   --accent: #1f48c7;
+  --selection: #dbe3fb;
+  --underline: #b9bec6;
   --sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --measure: 42rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131518;
+    --ink: #f1f2f4;
+    --text: #c6cad0;
+    --muted: #8f969f;
+    --rule: #2a2e33;
+    --wash: #1c1f23;
+    --accent: #8fabff;
+    --selection: #2b3a6b;
+    --underline: #565d66;
+  }
+
+  /* !important beats the inline light colours from the code highlighter */
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
 }
 
 *,
@@ -19,7 +41,7 @@
 
 body {
   margin: 0;
-  background: #fff;
+  background: var(--bg);
   color: var(--text);
   font: 1.0625rem/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
@@ -27,7 +49,7 @@ body {
 }
 
 ::selection {
-  background: #dbe3fb;
+  background: var(--selection);
 }
 
 a {
@@ -191,7 +213,7 @@ main.container {
 .mono-article-content a {
   color: var(--ink);
   text-decoration: underline;
-  text-decoration-color: #b9bec6;
+  text-decoration-color: var(--underline);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }

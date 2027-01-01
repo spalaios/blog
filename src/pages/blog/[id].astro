@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { getPosts, formatDate } from '../../posts.js';
+import { getPosts, formatDate, readingTime } from '../../posts.js';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -20,7 +20,7 @@ const { Content } = await render(post);
     <a href="/blog" class="text-link">← All posts</a>
     <header class="mono-article-header">
       <h1 class="mono-article-title">{title}</h1>
-      <p class="mono-article-date">{formatDate(date)}</p>
+      <p class="mono-article-date">{formatDate(date)} · {readingTime(post)}</p>
     </header>
     <div class="mono-article-content">
       <Content />
